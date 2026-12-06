@@ -1,0 +1,34 @@
+variable {MathItem Obj Num Brain Symbol Agent Pattern : Type}
+variable (M S Plat : MathItem → Prop)
+variable (O : Obj → Prop)
+variable (N : Num → Prop)
+variable (Int : Num → Obj → Prop)
+variable (B : Brain → Prop)
+variable (In : Num → Brain → Prop)
+variable (Rm : Symbol → Agent → Pattern → Prop)
+variable (Mem : Agent → Pattern → Prop)
+variable (Sym : Symbol → Prop)
+
+-- Result 1: math is not Platonic
+example (h1 : ∀ x, M x → S x) (h2 : ∀ x, S x → ¬ Plat x) :
+    ∀ x, M x → ¬ Plat x := by
+  intro x hM
+  exact h2 x (h1 x hM)
+
+-- Result 2: no number is intrinsic to a physical object
+example (h3 : ∀ (x : Obj) (n : Num), O x → N n → ¬ Int n x)
+        (cats : Obj) (hC : O cats) (three : Num) (h3n : N three) :
+    ¬ Int three cats := by
+  exact h3 cats three hC h3n
+
+-- Result 3: no number is in a brain
+example (h4 : ∀ (b : Brain) (n : Num), B b → N n → ¬ In n b)
+        (b : Brain) (hB : B b) (three : Num) (h3n : N three) :
+    ¬ In three b := by
+  exact h4 b three hB h3n
+
+-- Result 4: counting is memory + symbol
+example (h5 : ∀ (s : Symbol) (a : Agent) (p : Pattern), Rm s a p → Mem a p ∧ Sym s)
+        (s : Symbol) (a : Agent) (p : Pattern) (h : Rm s a p) :
+    Mem a p ∧ Sym s := by
+  exact h5 s a p h
